@@ -1,0 +1,37 @@
+{
+  // NCA-AIIO Quiz: Worker API + single-page app, served from nca-aiio-quiz.masaril.dev
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "nca-aiio-quiz",
+  "main": "src/worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*", "/media/*"]
+  },
+  "routes": [
+    { "pattern": "nca-aiio-quiz.masaril.dev", "custom_domain": true }
+  ],
+  "d1_databases": [
+    { "binding": "DB", "database_name": "nca-aiio-quiz-db", "database_id": "755d6322-1085-4098-932a-6e35aeea82f4", "migrations_dir": "migrations" }
+  ],
+  "r2_buckets": [
+    { "binding": "MEDIA", "bucket_name": "nca-aiio-quiz-media" }
+  ],
+  "send_email": [
+    { "name": "EMAIL" }
+  ],
+  "ratelimits": [
+    { "name": "RL_AUTH", "namespace_id": "42001", "simple": { "limit": 20, "period": 60 } }
+  ],
+  "triggers": { "crons": ["*/5 * * * *"] },
+  "vars": {
+    "APP_URL": "https://nca-aiio-quiz.masaril.dev",
+    "MAIL_FROM_ADDRESS": "noreply@nca-aiio-quiz.masaril.dev",
+    "MAIL_FROM_NAME": "NCA-AIIO Quiz",
+    "LESSON_BASE_URL": "https://nca-aiio.masaril.dev/"
+  },
+  // Secrets (set with `wrangler secret put`, never committed): ADMIN_EMAIL, OTP_PEPPER
+  "observability": { "enabled": true }
+}

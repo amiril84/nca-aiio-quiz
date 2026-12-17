@@ -1,0 +1,39 @@
+{
+  "name": "nca-aiio-quiz",
+  "version": "1.0.0",
+  "description": "NCA-AIIO Quiz: invitation-only practice exam app",
+  "scripts": {
+    "dev": "vite",
+    "dev:worker": "wrangler dev",
+    "build": "vite build",
+    "seed": "node scripts/seed/build-seed.mjs",
+    "test": "vitest run",
+    "db:migrate:local": "wrangler d1 migrations apply DB --local",
+    "db:migrate:remote": "wrangler d1 migrations apply DB --remote",
+    "deploy": "wrangler d1 migrations apply DB --remote && wrangler deploy"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/amiril84/nca-aiio-quiz.git"
+  },
+  "bugs": {
+    "url": "https://github.com/amiril84/nca-aiio-quiz/issues"
+  },
+  "homepage": "https://github.com/amiril84/nca-aiio-quiz#readme",
+  "dependencies": {
+    "fflate": "^0.8.4",
+    "hono": "^5.0.3",
+    "marked": "^18.4.2",
+    "preact": "^11.3.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261214.1",
+    "@preact/preset-vite": "^2.10.6",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.175.0"
+  },
+  "private": true,
+  "type": "module"
+}
